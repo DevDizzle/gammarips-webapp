@@ -1,5 +1,6 @@
 require('dotenv').config();
-const admin = require('firebase-admin');
+const { initializeApp, getApps, cert } = require('firebase-admin/app');
+const { getFirestore } = require('firebase-admin/firestore');
 
 const serviceAccount = {
   projectId: process.env.FIREBASE_PROJECT_ID,
@@ -7,12 +8,12 @@ const serviceAccount = {
   privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
 };
 
-if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount)
+if (!getApps().length) {
+  initializeApp({
+    credential: cert(serviceAccount)
   });
 }
-const db = admin.firestore();
+const db = getFirestore();
 
 async function migrateSignals() {
   console.log("Starting migration...");

@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
       {
         // The consent page carries a live request id; never let a shared cache
         // keep it. (The JWKS and metadata routes set their own public max-age.)
-        source: '/oauth/consent:path*',
+        source: '/oauth/consent/:path*',
         headers: [{ key: 'Cache-Control', value: 'no-store' }],
       },
       {

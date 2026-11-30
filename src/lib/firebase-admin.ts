@@ -1,11 +1,10 @@
-import { initializeApp as initializeAdminApp, getApps as getAdminApps, App as AdminApp, type ServiceAccount } from 'firebase-admin/app';
-import admin from 'firebase-admin';
+import { initializeApp as initializeAdminApp, getApps as getAdminApps, cert, App as AdminApp, type ServiceAccount } from 'firebase-admin/app';
 import { getFirestore as getAdminFirestore, FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { getStorage as getAdminStorage } from 'firebase-admin/storage';
 import type { DbUser } from './firebase';
 import { unstable_noStore as noStore } from 'next/cache';
 import { config } from 'dotenv';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { sendSignupWelcomeEmail } from './mailgun';
 
 // Mirrors the producer schema written by the blog-generator service to the
@@ -50,7 +49,7 @@ export function getAdminApp(): AdminApp {
     if (process.env.NODE_ENV !== 'production' && projectId && clientEmail && privateKey) {
       // Local development or explicit service account
       adminApp = initializeAdminApp({
-        credential: admin.credential.cert({ projectId, clientEmail, privateKey }),
+        credential: cert({ projectId, clientEmail, privateKey }),
         storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
       });
     } else {
@@ -873,7 +872,7 @@ export async function saveFeedbackAdmin(
   user: { uid: string; email: string | null } | null
 ): Promise<{ trackingId: string }> {
   try {
-    const trackingId = `PS-${uuidv4().split('-')[0].toUpperCase()}`;
+    const trackingId = `PS-${randomUUID().split('-')[0].toUpperCase()}`;
     await getDb().collection("feedback").add({
       message,
       replyToEmail,

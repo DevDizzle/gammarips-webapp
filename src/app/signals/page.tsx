@@ -8,7 +8,7 @@ import { OG_IMAGE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   // Root layout applies the `%s | GammaRips` title template — no suffix here.
-  title: "Overnight Options Flow Scanner & Daily Stock Pool",
+  title: "Overnight Options Flow Scanner & Daily Pool",
   description:
     "Free preview of today's overnight options flow scanner across 3,500+ US stocks: liquid setups mapped to stocks, 2x/inverse ETFs, and options. Updated nightly.",
   alternates: { canonical: 'https://gammarips.com/signals' },

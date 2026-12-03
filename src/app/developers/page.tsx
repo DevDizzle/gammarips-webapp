@@ -23,7 +23,7 @@ import { AgentQuickConnect, ProAwareCta } from '@/components/account/agent-quick
 
 // Root layout applies `%s | GammaRips` — never add `| GammaRips` here.
 export const metadata = {
-  title: "Trading & Market Data MCP Server for AI Agents",
+  title: "Trading & Stock Market Data MCP Server",
   description:
     `Connect Claude, ChatGPT, Cursor, or Codex to ${TOOL_COUNT} MCP tools: nightly US stock, 2x ETF & options setups, 10-minute liquidity snapshots, and 3-day move history.`,
   alternates: { canonical: "https://gammarips.com/developers" },

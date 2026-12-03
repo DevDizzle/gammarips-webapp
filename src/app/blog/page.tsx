@@ -37,7 +37,7 @@ export default async function BlogIndexPage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "GammaRips Blog",
-    "description": "Walk-forward options microstructure research, Combo A dataset engineering, and MCP setup guides for AI trading agents.",
+    "description": "Walk-forward market microstructure research, nightly stock and options-flow analysis, and MCP setup guides for AI trading agents.",
     "url": "https://gammarips.com/blog",
     "mainEntity": {
       "@type": "ItemList",

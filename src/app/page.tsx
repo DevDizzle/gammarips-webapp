@@ -139,6 +139,59 @@ export default async function LandingPage() {
           <Faq faqs={faqs} />
         </section>
 
+        <section aria-label="Featured Trading MCP and Options Flow Guides" className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-2xl font-bold font-headline">Guides &amp; MCP Benchmarks</h2>
+            <Link href="/blog" className="text-sm text-primary hover:underline font-medium">
+              All research &amp; guides &rarr;
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Link
+              href="/blog/best-mcp-servers-for-trading-and-finance"
+              className="rounded-xl border border-primary/25 bg-card/50 p-5 hover:border-primary/60 hover:bg-muted/30 transition-colors"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1.5">
+                2026 MCP Comparison
+              </p>
+              <h3 className="text-base font-bold font-headline text-foreground">
+                7 Best MCP Servers for Trading &amp; Market Data
+              </h3>
+              <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                Side-by-side comparison of read-only data, hedge fund research, and broker execution MCPs.
+              </p>
+            </Link>
+            <Link
+              href="/blog/how-to-build-a-trading-bot-with-claude"
+              className="rounded-xl border border-border bg-card/40 p-5 hover:border-primary/50 hover:bg-muted/30 transition-colors"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                Step-by-Step Build
+              </p>
+              <h3 className="text-base font-bold font-headline text-foreground">
+                Build a Trading Bot with Claude &amp; MCP
+              </h3>
+              <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                Wire Claude Desktop or Claude Code to nightly setups, morning liquidity checks, and hard risk gates.
+              </p>
+            </Link>
+            <Link
+              href="/blog/options-flow-scanner-free-vs-paid"
+              className="rounded-xl border border-border bg-card/40 p-5 hover:border-primary/50 hover:bg-muted/30 transition-colors"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                Scanner Audit
+              </p>
+              <h3 className="text-base font-bold font-headline text-foreground">
+                Free vs. Paid Options Flow Scanners (2026)
+              </h3>
+              <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                What delayed free flow feeds miss, how thin order books hurt fills, and what AI agents actually need.
+              </p>
+            </Link>
+          </div>
+        </section>
+
         <section className="rounded-2xl border border-primary/30 bg-card/60 px-4 py-10 md:p-12 text-center space-y-4">
           <h2 className="text-2xl md:text-3xl font-bold font-headline">
             Connect your own AI — or let us build your trading agent.

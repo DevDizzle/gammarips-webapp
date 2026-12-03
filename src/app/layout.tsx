@@ -10,6 +10,7 @@ import CookieConsentBanner from '@/components/cookie-consent-banner';
 import RootLayoutClient from './root-layout-client';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { AuthModalProvider } from '@/components/auth/auth-modal-provider';
+import { HARNESS_REPO } from '@/lib/constants';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' });
@@ -19,7 +20,7 @@ const siteUrl = 'https://gammarips.com';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Market & Options Intelligence for AI Trading Agents | GammaRips',
+    default: 'Trading Data MCP for Stocks, 2x ETFs & Options | GammaRips',
     template: `%s | GammaRips`,
   },
   description: "Nightly options-flow & volatility intelligence for AI trading agents—trade US stocks, 2x ETFs, or options over MCP. Free preview, Pro $29/mo, or custom builds.",
@@ -53,7 +54,11 @@ const organizationSchema = {
   "email": "evan@gammarips.com",
   "description": "GammaRips delivers nightly institutional options-flow and volatility intelligence for AI trading agents—mapped to US stocks, 2x/inverse single-stock ETFs, and liquid options over MCP—plus fixed-scope ($1,000) custom Python trading agent engineering delivered in 5 business days.",
   "founder": { "@type": "Person", "name": "Evan Parra", "jobTitle": "Founder & CEO" },
-  "sameAs": ["https://twitter.com/GammaRips"],
+  "sameAs": [
+    "https://x.com/GammaRips",
+    "https://twitter.com/GammaRips",
+    HARNESS_REPO,
+  ],
 };
 
 export default async function RootLayout({

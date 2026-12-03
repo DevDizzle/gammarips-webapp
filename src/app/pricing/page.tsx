@@ -21,7 +21,7 @@ const ANNUAL_PRICE_NUMERIC = (Number(PRICE_ANNUAL.replace(/[^0-9.]/g, '')) || 0)
 const BUILD_PRICE_NUMERIC = (Number(BUILD_STANDARD_PRICE.replace(/[^0-9.]/g, '')) || 0).toFixed(2);
 
 export const metadata: Metadata = {
-  title: `Pricing: Pro MCP (${PRICE_MONTHLY}/mo) & Custom Agent Builds`,
+  title: `Pricing: Pro MCP (${PRICE_MONTHLY}/mo) & Custom Builds`,
   description: `Free 3-setup preview. Pro MCP (${PRICE_MONTHLY}/mo or ${PRICE_ANNUAL}/yr, ${TRIAL_DAYS}-day trial) unlocks full stock, 2x ETF & options data—or get a custom Python trading agent for ${BUILD_STANDARD_PRICE}.`,
   alternates: { canonical: 'https://gammarips.com/pricing' },
   openGraph: {

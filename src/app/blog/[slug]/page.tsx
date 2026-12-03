@@ -6,7 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { McpConversionCard } from "@/components/mcp-conversion-card";
-import { OG_IMAGE } from '@/lib/constants';
+import { OG_IMAGE, PRICE_MONTHLY, TRIAL_DAYS } from '@/lib/constants';
 
 // ISR: serve published posts and pick up edits without a redeploy.
 export const revalidate = 300;
@@ -41,31 +41,32 @@ function extractMarkdownFaqs(md: string): { q: string; a: string }[] {
 }
 
 // High-ROI SERP title/description overrides for top-ranking Firestore blog
-// posts (backed by live GSC audit: keeps rendered `<title>` <= 62 chars, fixes
-// truncated 88-97 char titles, removes stale "30-day trial", restores "Trading Bot",
-// and broadens beyond options-only).
+// posts (backed by live GSC audit: keeps rendered `<title>` <= 60 chars after
+// the ` | GammaRips` layout suffix, removes stale trial copy, restores "Trading
+// Bot", and targets hedge-fund / investment-research MCP queries).
 const BLOG_SEO_OVERRIDES: Record<
   string,
   { title: string; description: string; h1?: string }
 > = {
   "best-mcp-servers-for-trading-and-finance": {
-    title: "Best Trading & Stock Market MCP Servers (2026)",
+    title: "Best Trading & Finance MCP Servers (2026)",
+    h1: "7 Best MCP Servers for Trading, Hedge Funds & Market Data (2026)",
     description:
-      "Compare top MCP servers for stock trading, options flow, 2x ETFs & hedge fund research. Free tier + Pro ($29/mo, 7-day trial) with 10-second Claude setup.",
+      `Compare top MCP servers for stock trading, options flow, 2x ETFs & hedge fund research. Free tier + Pro (${PRICE_MONTHLY}/mo, ${TRIAL_DAYS}-day trial) with 10-sec Claude setup.`,
   },
   "how-to-build-a-trading-bot-with-claude": {
-    title: "How to Build a Trading Bot with Claude & MCP (2026)",
+    title: "Build a Trading Bot with Claude & MCP (2026)",
     h1: "How to Build a Trading Bot with Claude & MCP (2026 Guide)",
     description:
       "Build an AI trading bot with Claude Desktop or Claude Code over MCP across stocks, 2x ETFs, and options — with live liquidity checks, risk sizing, and stops.",
   },
   "how-to-read-options-volume-vs-open-interest": {
-    title: "Options Volume vs. Open Interest Explained (2026)",
+    title: "Options Volume vs. Open Interest (2026 Guide)",
     description:
       "Learn what options volume vs. open interest (V/OI) means, how to spot fresh institutional money vs. closing trades, and why book depth improves order fills.",
   },
   "filtering-0dte-options-flow": {
-    title: "0DTE vs. Swing Options Flow: Cut Noise & Bad Fills",
+    title: "0DTE vs. Swing Options Flow: Cut Noise (2026)",
     description:
       "Why intraday option orders get rejected, how to avoid 0DTE decay traps, and simple liquidity filters that separate institutional flow from retail noise.",
   },
@@ -80,7 +81,7 @@ const BLOG_SEO_OVERRIDES: Record<
       "Learn the difference between block trades and sweeps across stocks and options, where to track them, and how to tell institutional conviction from hedging.",
   },
   "options-flow-scanner-free-vs-paid": {
-    title: "Free vs. Paid Options Flow Scanners: What to Watch",
+    title: "Free vs. Paid Options Flow Scanners (2026)",
     description:
       "Compare free and paid options flow scanners in 2026: what free tools show, where delayed quotes and thin books hurt fills, and what AI agents actually need.",
   },
@@ -160,8 +161,9 @@ export default async function BlogPostPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://gammarips.com/blog" },
-      { "@type": "ListItem", "position": 2, "name": post.title, "item": `https://gammarips.com/blog/${post.slug}` },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gammarips.com" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gammarips.com/blog" },
+      { "@type": "ListItem", "position": 3, "name": displayTitle, "item": `https://gammarips.com/blog/${post.slug}` },
     ],
   };
 

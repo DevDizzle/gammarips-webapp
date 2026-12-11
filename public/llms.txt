@@ -21,7 +21,7 @@ Historical walk-forward research on paper-tracked cohorts. Educational only. Not
 
 - [Learn: Pipeline & Catalyst Lab Research](https://gammarips.com/how-it-works)
 - [Today's Pool Preview (3-contract web preview)](https://gammarips.com/signals)
-- [X-Trader Live Benchmark (2x/Inverse ETFs vs. Options)](https://gammarips.com/xtrader)
+- [X-Trader Live Agent Log (2x/Inverse ETFs & Stocks)](https://gammarips.com/xtrader)
 - [Custom Trading Agent Build ($1,000 Fixed Scope)](https://gammarips.com/build)
 - [Methodology: Combo A Filters & Leakage Wall](https://gammarips.com/methodology)
 - [The Lab: Published Experiments](https://gammarips.com/lab)

@@ -97,17 +97,17 @@ const findings: {
   },
   {
     slug: 'dual-book-etf-vs-options',
-    title: '2x/Inverse Single-Stock ETFs vs. Options on identical nightly signals',
+    title: '2x/Inverse Single-Stock ETF execution on nightly options-flow signals',
     verdict: 'RUNNING LIVE',
-    takeaway: 'Testing in public whether 2x leveraged ETFs capture the same directional moves without option spread drag and time decay.',
+    takeaway: 'Using mapped 2x long and inverse single-stock ETFs captures directional moves from nightly options-flow signals without option spread drag or time decay.',
     hypothesis:
-      'Executing identical morning setups via mapped 2x long/inverse single-stock ETFs (or 1x shares) avoids option bid-ask friction and theta decay compared to single-leg calls.',
+      'Executing morning catalyst setups via mapped 2x long/inverse single-stock ETFs (with 1x stock fallback) avoids option bid-ask friction, theta decay, and single-direction bottlenecks.',
     method:
-      'Every market morning at 10:05 ET, our live autonomous agent (X-Trader) runs two isolated paper accounts side by side on the exact same signal: Book A (2x ETFs & Stocks) vs. Book B (Options).',
+      'Every market morning at 10:05 ET, our live autonomous agent (X-Trader) reads the GammaRips nightly pool, scores 24-hour X catalysts, and trades a $2,500 paper account across 2 concurrent slots (-8% stop, 2-session hold).',
     result:
-      'Live daily logs, reasoning traces, and realized P&L publish continuously on the X-Trader benchmark page.',
+      'Live daily logs, reasoning traces, and realized P&L publish continuously on the X-Trader log page.',
     changed:
-      'Every nightly pool setup now ships with mapped execution_vehicles (1x stock, 2x/inverse ETFs, and liquid option contract) over MCP.',
+      'Every nightly pool setup ships with mapped execution_vehicles (1x stock, 2x/inverse ETFs, and liquid option contract) over MCP, and X-Trader runs exclusively on leveraged/inverse ETFs and stocks.',
     mcp: 'Inspect live daily logs: /xtrader',
     href: '/xtrader',
   },
@@ -187,7 +187,7 @@ export default function LabPage() {
                   </p>
                   {f.href ? (
                     <Link href={f.href} className="inline-block text-xs font-mono text-primary hover:underline pt-1">
-                      Inspect the live head-to-head benchmark on /xtrader &rarr;
+                      Inspect the live daily agent log on /xtrader &rarr;
                     </Link>
                   ) : (
                     <p className="text-xs font-mono text-primary/90 pt-1">{f.mcp}</p>

@@ -164,9 +164,9 @@ export default async function BuildAgentPage() {
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
               Every market morning at 10:05 ET, our own automated agent reads the GammaRips nightly
-              pool, checks live news catalysts, and runs two isolated paper accounts side by side:{' '}
-              <strong className="text-foreground">2x/inverse ETFs &amp; stocks</strong> vs.{' '}
-              <strong className="text-foreground">options</strong>{' '}
+              pool, checks live news catalysts, and trades mapped{' '}
+              <strong className="text-foreground">2x/inverse single-stock ETFs &amp; stocks</strong>{' '}
+              in paper mode{' '}
               {xtraderSummary?.total_sessions
                 ? `(${xtraderSummary.total_sessions} public sessions logged)`
                 : '(live daily decision logs open to inspect)'}

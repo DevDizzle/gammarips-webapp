@@ -305,12 +305,29 @@ function CandidateRow({ cand, minScore }: { cand: XTraderCandidate; minScore: nu
   );
 }
 
+function instrumentBadgeLabel(tr: XTraderTrade, isDualBook: boolean): string {
+  const isEquityOrEtf =
+    tr.instrument_type === 'etf_2x' ||
+    tr.instrument_type === 'etf_inverse' ||
+    tr.instrument_type === 'stock_1x' ||
+    tr.book === 'dual_etf';
+  if (isDualBook) {
+    return isEquityOrEtf ? 'Book A · 2x/Inv ETF' : 'Book B · Options';
+  }
+  if (tr.instrument_type === 'etf_2x') return '2x Long ETF';
+  if (tr.instrument_type === 'etf_inverse') return 'Inverse ETF';
+  if (tr.instrument_type === 'stock_1x') return '1x Stock';
+  return isEquityOrEtf ? '2x/Inv ETF' : 'Option';
+}
+
 function SessionCard({
   session,
   defaultOpen,
+  isDualBook,
 }: {
   session: XTraderSession;
   defaultOpen: boolean;
+  isDualBook: boolean;
 }) {
   const [expanded, setExpanded] = useState(defaultOpen);
   const [showAllPool, setShowAllPool] = useState(false);
@@ -452,15 +469,22 @@ function SessionCard({
             const trPnlUsd =
               tr.status === 'closed'
                 ? tr.pnl_usd
+                : tr.unrealized_pnl_usd !== null && tr.unrealized_pnl_usd !== undefined
+                ? tr.unrealized_pnl_usd
                 : livePos?.symbol === trSymbol || livePos?.contract === tr.contract || sessionTrades.length === 1
                 ? livePos?.unrealized_pnl_usd ?? 0
                 : 0;
             const trPnlPct =
               tr.status === 'closed'
                 ? tr.pnl_pct
+                : tr.unrealized_pnl_pct !== null && tr.unrealized_pnl_pct !== undefined
+                ? tr.unrealized_pnl_pct
                 : livePos?.symbol === trSymbol || livePos?.contract === tr.contract || sessionTrades.length === 1
                 ? livePos?.unrealized_pnl_pct ?? 0
                 : 0;
+            const trLiveBid = tr.live_bid ?? livePos?.bid;
+            const trLiveMark = tr.live_mark ?? livePos?.mark;
+            const trLiveUpdated = tr.live_updated_ts_et ?? livePos?.updated_ts_et;
 
             return (
               <div
@@ -475,7 +499,7 @@ function SessionCard({
                       <TrendingDown className="h-4 w-4 text-red-400" />
                     )}
                     <Badge variant="outline" className="text-[10px] font-mono uppercase">
-                      {isEquityOrEtf ? 'Book A · 2x/Inv ETF' : 'Book B · Options'}
+                      {instrumentBadgeLabel(tr, isDualBook)}
                     </Badge>
                     {tr.side && (
                       <Badge
@@ -532,12 +556,12 @@ function SessionCard({
                     </div>
                     <div className="font-mono font-semibold text-foreground text-sm mt-0.5">
                       {tr.status === 'open'
-                        ? `${formatUsd(livePos?.bid)} / ${formatUsd(livePos?.mark)}`
+                        ? `${formatUsd(trLiveBid)} / ${formatUsd(trLiveMark)}`
                         : formatUsd(tr.exit_fill)}
                     </div>
                     <div className="text-[11px] text-muted-foreground">
                       {tr.status === 'open'
-                        ? `As of ${formatEtTime(livePos?.updated_ts_et)}`
+                        ? `As of ${formatEtTime(trLiveUpdated)}`
                         : formatReasonLabel(tr.exit_reason)}
                     </div>
                   </div>
@@ -739,7 +763,9 @@ function SessionCard({
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-border/70 text-[11px] uppercase tracking-wide text-muted-foreground bg-muted/20">
-                      <th className="py-2 px-3">Contract</th>
+                      <th className="py-2 px-3">
+                        {session.strategy_mode === 'dual_etf' ? 'Ticker / Vehicle' : 'Contract'}
+                      </th>
                       <th className="py-2 px-3 text-right">X-Score</th>
                       <th className="py-2 px-3">Decision / Gate</th>
                       <th className="py-2 px-3 text-right">Live Quote</th>
@@ -787,6 +813,9 @@ export function XTraderDashboard({ summary, sessions }: XTraderDashboardProps) {
     });
   };
 
+  const isDualBook =
+    summary?.strategy_mode === 'both' &&
+    Boolean(summary?.cohorts?.paper_etf || summary?.cohorts?.paper_options);
   const totalPnl = cohort?.total_pnl_usd ?? 0;
   const unrealizedPnl = cohort?.unrealized_pnl_usd ?? 0;
   const displayRoi =
@@ -1035,7 +1064,9 @@ export function XTraderDashboard({ summary, sessions }: XTraderDashboardProps) {
             </strong>{' '}
             {selectedCohort === 'live'
               ? 'These logs show real-money executions from the operator reference agent built on GammaRips MCP.'
-              : 'All figures above reflect simulated paper-trading fills against live Massive equity/ETF & OPRA NBBO quotes across isolated $2,500 paper books (running head-to-head through January 2027).'}{' '}
+              : isDualBook
+              ? 'All figures above reflect simulated paper-trading fills against live Massive equity/ETF & OPRA NBBO quotes across isolated $2,500 paper books.'
+              : 'All figures above reflect simulated paper-trading fills against live Massive equity & ETF quotes on a $2,500 paper baseline (2 slots, -8% stop, 2-session hold). Leveraged and inverse ETFs reset daily and carry compounding risk.'}{' '}
             Complete cohort shown (every trade and pass). Educational market data and research
             observability only, not investment advice or a recommendation to copy trades.
           </p>
@@ -1070,6 +1101,7 @@ export function XTraderDashboard({ summary, sessions }: XTraderDashboardProps) {
                 key={session.session_date}
                 session={session}
                 defaultOpen={idx === 0}
+                isDualBook={isDualBook}
               />
             ))}
           </div>

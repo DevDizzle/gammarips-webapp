@@ -272,7 +272,7 @@ export async function GET(req: NextRequest) {
               {badgeText}
             </div>
             <div style={{ display: 'flex', fontSize: '18px', color: MUTED, fontWeight: 600 }}>
-              Gemini 4 AI Agent · Stocks, 2x ETFs &amp; Options
+              Gemini 4 AI Agent · 2x/Inverse ETFs &amp; Stocks
             </div>
           </div>
 
@@ -286,7 +286,7 @@ export async function GET(req: NextRequest) {
                     : 'Pre-Market Liquid Setups Live'}
                 </div>
                 <div style={{ display: 'flex', fontSize: '24px', color: MUTED }}>
-                  Stocks, 2x/Inverse ETFs &amp; Liquid Options · Mid &gt;= $1 · OI &gt;= 500
+                  Nightly Options-Flow Pool · Executed via 2x/Inverse ETFs &amp; Stocks
                 </div>
               </div>
 
@@ -495,7 +495,7 @@ export async function GET(req: NextRequest) {
             <div style={{ display: 'flex' }}>
               {session?.regime?.vix
                 ? `Regime: VIX ${session.regime.vix} / VIX3M ${session.regime.vix3m ?? '--'} · SPY ${session.regime.spy_trend ?? '--'}`
-                : 'Daily Rules: 10:05 ET X-Alpha · 10:15 ET Entry · -25% Stop · 15:45 ET Flat'}
+                : 'Daily Rules: 10:05 ET X-Alpha · 10:15 ET Entry · -8% Stop · 2-Session Hold'}
             </div>
             <div style={{ display: 'flex', color: PRIMARY, fontWeight: 700 }}>
               gammarips.com/xtrader

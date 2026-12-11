@@ -145,6 +145,7 @@ function stageLabel(stage: string): string {
     closed: 'Position Closed',
     eod_reviewed: 'EOD Reviewed',
     window_missed: 'Entry Window Missed',
+    scan_halted: 'Session Halted',
     market_closed: 'Market Closed',
   };
   return map[stage] ?? stage;
@@ -404,6 +405,15 @@ function SessionCard({
                 <div className="text-xs font-mono text-muted-foreground">
                   {formatPct(displayPnlPct, true)}
                   {trade?.status === 'open' ? ' live' : ''}
+                </div>
+              </div>
+            ) : session.decision === 'SKIPPED' || session.decision === 'CLOSED_HOLIDAY' ? (
+              <div className="text-right">
+                <div className="text-sm font-mono text-muted-foreground">
+                  {session.decision === 'CLOSED_HOLIDAY' ? 'Market Closed' : 'No Trades'}
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  Excluded from cohort stats
                 </div>
               </div>
             ) : (

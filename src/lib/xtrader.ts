@@ -97,7 +97,7 @@ export interface XTraderSession {
   strategy_mode?: 'both' | 'dual_etf' | 'options' | string;
   stage: string;
   updated_at: string;
-  decision: 'TRADE' | 'PASS' | 'PENDING' | 'CLOSED_HOLIDAY' | string;
+  decision: 'TRADE' | 'PASS' | 'PENDING' | 'SKIPPED' | 'CLOSED_HOLIDAY' | string;
   decision_reason: string;
   min_x_score: number;
   models?: {

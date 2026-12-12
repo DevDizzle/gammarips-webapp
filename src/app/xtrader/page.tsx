@@ -17,15 +17,15 @@ export const dynamic = 'force-dynamic';
 
 // Root layout applies `%s | GammaRips` — never add `| GammaRips` here.
 export const metadata: Metadata = {
-  title: 'Live AI Trading Agent Log: 2x ETFs vs. Options',
+  title: 'Live AI Trading Agent Log: 2x & Inverse ETFs',
   description:
-    'Watch our autonomous AI trading agent trade nightly signals across two live paper books: 2x/inverse ETFs & stocks vs. options. Full daily logs & P&L.',
+    'Watch our autonomous AI trading agent trade nightly market signals using 2x and inverse single-stock ETFs. Full daily logs, reasoning, and paper P&L.',
   alternates: { canonical: 'https://gammarips.com/xtrader' },
   openGraph: {
     images: [OG_IMAGE],
-    title: 'Live AI Trading Agent Log: 2x ETFs vs. Options | GammaRips',
+    title: 'Live AI Trading Agent Log: 2x & Inverse ETFs | GammaRips',
     description:
-      'Watch our autonomous AI trading agent trade the same nightly signals across two live paper accounts: 2x/inverse ETFs & stocks vs. options.',
+      'Watch our autonomous AI trading agent trade nightly market signals using 2x and inverse single-stock ETFs. Full daily logs, reasoning, and paper P&L.',
     url: 'https://gammarips.com/xtrader',
   },
 };
@@ -39,9 +39,9 @@ export default async function XTraderPage() {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Live AI Trading Agent Benchmark: 2x ETFs & Stocks vs. Options',
+    name: 'Live AI Trading Agent Log: 2x & Inverse ETFs',
     description:
-      'Daily decision logs and head-to-head paper-trading benchmark comparing 2x/inverse ETFs & stocks against single-leg options on the GammaRips nightly pool.',
+      'Daily decision logs and live paper-trading benchmark executing 2x long and inverse single-stock ETFs (with 1x stock fallback) off the GammaRips nightly pool.',
     url: 'https://gammarips.com/xtrader',
     publisher: {
       '@type': 'Organization',
@@ -67,22 +67,21 @@ export default async function XTraderPage() {
 
         <section className="space-y-4">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-            Public Paper-Trading Benchmark · Updated Every Market Morning
+            Public Paper-Trading Log · Updated Every Market Morning
           </p>
           <h1 className="text-3xl md:text-4xl font-bold font-headline tracking-tight">
-            Live AI Trading Agent Benchmark: 2x ETFs &amp; Stocks vs. Options
+            Live AI Trading Agent Log: 2x &amp; Inverse ETFs
           </h1>
           <p className="text-muted-foreground text-base md:text-lg max-w-3xl leading-relaxed">
-            Can you capture the same nightly setups using 2x leveraged ETFs without paying option
-            time decay or wide bid-ask spreads? Every market morning at 10:05 ET, our live paper
-            agent reads the{' '}
+            Can an AI agent capture nightly options-flow setups without paying option time decay or
+            wide spreads? Every market morning at 10:05 ET, our live paper agent reads the{' '}
             <Link href="/signals" className="text-primary hover:underline">
               GammaRips daily pool
             </Link>
-            , scans 24-hour news &amp; X catalysts, and trades the exact same setup across two
-            separate paper accounts:{' '}
-            <strong className="text-foreground">Book A (2x/Inverse ETFs &amp; Stocks)</strong> vs.{' '}
-            <strong className="text-foreground">Book B (Liquid Options)</strong>.
+            , scores 24-hour news &amp; X catalysts, and executes mapped{' '}
+            <strong className="text-foreground">2x long &amp; inverse single-stock ETFs</strong>{' '}
+            (with a <strong className="text-foreground">1x stock fallback</strong>) on a $2,500
+            paper account with 2 concurrent slots, a -8% stop, and a 2-session hold.
           </p>
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-card/50 px-4 py-3 text-xs sm:text-sm">
             <div className="flex flex-wrap items-center gap-3 text-muted-foreground">

@@ -208,7 +208,7 @@ Welcome to GammaRips. Your free account is live.
 What you can explore free, forever:
 
 - Daily Pool Preview (https://gammarips.com/signals): 3 pre-filtered setups from last night's scan across 3,500+ US stocks.
-- Live Agent Benchmark (https://gammarips.com/xtrader): watch our autonomous paper bot trade 2x/inverse ETFs vs. options head-to-head every morning.
+- Live Agent Log (https://gammarips.com/xtrader): watch our autonomous paper bot trade 2x/inverse single-stock ETFs & stocks every morning.
 - Morning Briefings & Research Lab (https://gammarips.com/reports, https://gammarips.com/lab): daily market themes and published walk-forward audits.
 
 Ready to put your AI on the full nightly pool?
@@ -247,7 +247,7 @@ Educational market data only. Not investment advice.
                             <p style="font-size: 16px; line-height: 1.6; margin-top: 24px;">Welcome to GammaRips. Your free account is live:</p>
                             <ul style="font-size: 15px; line-height: 1.8; color: #A0A0A0; padding-left: 20px;">
                                 <li><a href="https://gammarips.com/signals" style="color: hsl(74, 80%, 50%);">Daily Pool Preview</a>: 3 pre-filtered setups every morning from our nightly scan of 3,500+ US stocks.</li>
-                                <li><a href="https://gammarips.com/xtrader" style="color: hsl(74, 80%, 50%);">Live Agent Benchmark</a>: watch our paper bot trade 2x/inverse ETFs vs. options head-to-head.</li>
+                                <li><a href="https://gammarips.com/xtrader" style="color: hsl(74, 80%, 50%);">Live Agent Log</a>: watch our paper bot trade 2x/inverse single-stock ETFs &amp; stocks every morning.</li>
                                 <li><a href="https://gammarips.com/how-it-works" style="color: hsl(74, 80%, 50%);">How It Works</a> &amp; <a href="https://gammarips.com/lab" style="color: hsl(74, 80%, 50%);">Research Lab</a>: our daily pipeline and published walk-forward audits.</li>
                             </ul>
                             <p style="font-size: 16px; line-height: 1.6; margin-top: 16px;"><strong>Pro MCP Access</strong> (${PRICE_MONTHLY}/mo or ${PRICE_ANNUAL}/yr, ${TRIAL_DAYS}-day free trial) connects Claude, ChatGPT, Cursor, or Codex to 40–50 nightly setups across US stocks, 2x/inverse ETFs, and options, plus live morning liquidity checks and 3-day move history.</p>

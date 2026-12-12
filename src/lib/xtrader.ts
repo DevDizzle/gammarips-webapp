@@ -58,6 +58,12 @@ export interface XTraderTrade {
   exit_reason: string | null;
   pnl_usd: number | null;
   pnl_pct: number | null;
+  live_bid?: number | null;
+  live_ask?: number | null;
+  live_mark?: number | null;
+  unrealized_pnl_usd?: number | null;
+  unrealized_pnl_pct?: number | null;
+  live_updated_ts_et?: string | null;
 }
 
 export interface XTraderLivePosition {

@@ -257,9 +257,9 @@ export default function MethodologyPage() {
                 <li><strong className="text-foreground">Liquid Call Option:</strong> the specific contract passing our Combo A liquidity and delta/DTE rules.</li>
               </ul>
               <p className="text-xs">
-                Watch how 2x/inverse ETFs compare head-to-head against options on identical nightly setups in our{' '}
+                Watch our autonomous agent trade mapped 2x/inverse single-stock ETFs &amp; stocks off these nightly setups in our{' '}
                 <Link href="/xtrader" className="text-primary hover:underline font-medium">
-                  live X-Trader benchmark &rarr;
+                  live X-Trader log &rarr;
                 </Link>
               </p>
             </CardContent>

@@ -28,9 +28,9 @@ export default function ArenaPage() {
           <CardDescription className="text-base mt-2">
             We replaced the old multi-model debate Arena with two live products: our public{' '}
             <Link href="/xtrader" className="text-primary underline">
-              X-Trader dual-book benchmark
+              X-Trader live agent log
             </Link>{' '}
-            (2x ETFs vs. options) and direct MCP access so your own AI builds trade plans from
+            (2x/inverse ETFs &amp; stocks) and direct MCP access so your own AI builds trade plans from
             clean nightly data.
           </CardDescription>
         </CardHeader>

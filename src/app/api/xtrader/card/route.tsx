@@ -98,9 +98,9 @@ export async function GET(req: NextRequest) {
   const winRate = cohort?.win_rate;
   const sessionsCount = cohort?.sessions_count ?? (session ? 1 : 0);
   const roi =
-    cohort?.trade_roi_pct !== null && cohort?.trade_roi_pct !== undefined
-      ? cohort.trade_roi_pct
-      : cohort?.account_roi_pct ?? 0;
+    cohort?.account_roi_pct !== null && cohort?.account_roi_pct !== undefined
+      ? cohort.account_roi_pct
+      : cohort?.trade_roi_pct ?? 0;
 
   const isMorning = slot === 'morning';
   const morningTickers = tickersParam

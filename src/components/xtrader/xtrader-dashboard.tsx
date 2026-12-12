@@ -818,10 +818,14 @@ export function XTraderDashboard({ summary, sessions }: XTraderDashboardProps) {
     Boolean(summary?.cohorts?.paper_etf || summary?.cohorts?.paper_options);
   const totalPnl = cohort?.total_pnl_usd ?? 0;
   const unrealizedPnl = cohort?.unrealized_pnl_usd ?? 0;
+  const hasBaseline =
+    cohort?.starting_capital_usd !== null &&
+    cohort?.starting_capital_usd !== undefined &&
+    cohort.starting_capital_usd > 0;
   const displayRoi =
-    cohort?.trade_roi_pct !== null && cohort?.trade_roi_pct !== undefined
-      ? cohort.trade_roi_pct
-      : cohort?.account_roi_pct ?? 0;
+    hasBaseline && cohort?.account_roi_pct !== null && cohort?.account_roi_pct !== undefined
+      ? cohort.account_roi_pct
+      : cohort?.trade_roi_pct ?? cohort?.account_roi_pct ?? 0;
 
   return (
     <div className="space-y-8">
@@ -942,7 +946,13 @@ export function XTraderDashboard({ summary, sessions }: XTraderDashboardProps) {
               {formatPct(displayRoi, true)}
             </div>
             <div className="text-[11px] text-muted-foreground mt-1">
-              {cohort?.capital_deployed_usd && cohort.capital_deployed_usd > 0
+              {hasBaseline && cohort?.starting_capital_usd
+                ? `On ${formatUsd(cohort.starting_capital_usd).replace(/\.00$/, '')} baseline${
+                    cohort.avg_return_pct !== null && cohort.avg_return_pct !== undefined
+                      ? ` · ${formatPct(cohort.avg_return_pct, true)}/trade`
+                      : ''
+                  }`
+                : cohort?.capital_deployed_usd && cohort.capital_deployed_usd > 0
                 ? `On ${formatUsd(cohort.capital_deployed_usd)} deployed`
                 : 'Account ROI on baseline'}
             </div>

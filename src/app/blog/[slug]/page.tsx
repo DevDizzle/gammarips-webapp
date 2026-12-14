@@ -6,7 +6,13 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { McpConversionCard } from "@/components/mcp-conversion-card";
-import { OG_IMAGE, PRICE_MONTHLY, TRIAL_DAYS } from '@/lib/constants';
+import {
+  BUILD_STANDARD_PRICE,
+  BUILD_TURNAROUND_DAYS,
+  OG_IMAGE,
+  PRICE_MONTHLY,
+  TRIAL_DAYS,
+} from '@/lib/constants';
 
 // ISR: serve published posts and pick up edits without a redeploy.
 export const revalidate = 300;
@@ -89,6 +95,26 @@ const BLOG_SEO_OVERRIDES: Record<
     title: "Free vs. Paid Options Flow Scanners (2026)",
     description:
       "Compare free and paid options flow scanners in 2026: what free tools show, where delayed quotes and thin books hurt fills, and what AI agents actually need.",
+  },
+  "alpaca-mcp-vs-gammarips-mcp-trading-stack": {
+    title: "Alpaca MCP + GammaRips MCP Trading Stack",
+    description:
+      "Combine Alpaca MCP for paper & live order execution with GammaRips MCP for nightly stocks, 2x ETFs, and options setups, liquidity checks, and move history.",
+  },
+  "claude-code-trading-bot-safety-gates": {
+    title: "Claude Code Trading Bot Safety Gates (2026)",
+    description:
+      "Five production safety gates for AI trading bots in Claude Code: limit-only orders, fill-based stops, duplicate guards, regime halts, and paper pre-checks.",
+  },
+  "connect-chatgpt-cursor-to-live-market-data-mcp": {
+    title: "Connect ChatGPT & Cursor to Live Market MCP",
+    description:
+      "Set up ChatGPT and Cursor with GammaRips MCP in under a minute using OAuth 2.1 (/pro) or free preview (/mcp) for stocks, 2x ETFs, and liquid options data.",
+  },
+  "custom-ai-trading-bot-cost-diy-vs-build": {
+    title: "Custom AI Trading Bot Cost: DIY vs. Build",
+    description:
+      `Compare DIY coding vs. hiring a developer for an AI trading bot across stocks, 2x ETFs, and options—including our ${BUILD_STANDARD_PRICE} flat, ${BUILD_TURNAROUND_DAYS}-day paper-first build.`,
   },
 };
 
@@ -254,8 +280,14 @@ export default async function BlogPostPage({ params }: Props) {
             <Link href="/blog/how-to-build-a-trading-bot-with-claude" className="text-muted-foreground hover:text-primary">
               Claude Trading Bot Guide →
             </Link>
+            <Link href="/blog/options-flow-scanner-free-vs-paid" className="text-muted-foreground hover:text-primary">
+              Free vs. Paid Flow Scanners →
+            </Link>
+            <Link href="/blog/alpaca-mcp-vs-gammarips-mcp-trading-stack" className="text-muted-foreground hover:text-primary">
+              Alpaca + GammaRips MCP Stack →
+            </Link>
             <Link href="/build" className="text-muted-foreground hover:text-primary">
-              Custom Agent Build ($1,000) →
+              Custom Agent Build ({BUILD_STANDARD_PRICE}) →
             </Link>
           </div>
           <Link href="/blog" className="text-primary hover:underline font-medium">

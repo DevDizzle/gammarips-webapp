@@ -11,7 +11,7 @@ const BASE_URL = 'https://gammarips.com';
 // Real release timestamps for evergreen static routes. Never stamp `new Date()`
 // on every dynamic request — Google stops trusting `<lastmod>` site-wide when
 // unchanged pages claim to update every minute.
-const CORE_UPDATED_AT = '2026-12-03T12:00:00.000Z';
+const CORE_UPDATED_AT = '2026-12-14T18:00:00.000Z';
 const LEGAL_UPDATED_AT = '2026-11-25T00:00:00.000Z';
 
 // High-intent commercial & pillar guides that receive top crawl priority.
@@ -19,6 +19,10 @@ const PILLAR_BLOG_SLUGS = new Set([
   'best-mcp-servers-for-trading-and-finance',
   'how-to-build-a-trading-bot-with-claude',
   'options-flow-scanner-free-vs-paid',
+  'alpaca-mcp-vs-gammarips-mcp-trading-stack',
+  'claude-code-trading-bot-safety-gates',
+  'connect-chatgpt-cursor-to-live-market-data-mcp',
+  'custom-ai-trading-bot-cost-diy-vs-build',
   'filtering-0dte-options-flow',
   'how-to-read-options-volume-vs-open-interest',
   'connect-claude-to-live-options-data-mcp',

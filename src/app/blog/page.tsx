@@ -2,22 +2,23 @@ import { getBlogPostsAdmin } from "@/lib/firebase-admin";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Metadata } from "next";
-import { OG_IMAGE } from '@/lib/constants';
+import { BUILD_STANDARD_PRICE, BUILD_TURNAROUND_DAYS, OG_IMAGE } from '@/lib/constants';
 
 // ISR: pick up newly published posts without a redeploy.
 export const revalidate = 300;
 
+const BLOG_INDEX_DESCRIPTION =
+  "GammaRips research & engineering hub with dedicated trading-bot, MCP, options-flow, and market-microstructure guides across stocks, 2x ETFs, and options.";
+
 export const metadata: Metadata = {
   // Root layout applies the `%s | GammaRips` title template — no suffix here.
-  title: "AI Trading Agents, MCP & Options Flow Guides",
-  description:
-    "Step-by-step guides to trading MCP servers, Claude trading bots, options flow analysis, and walk-forward market research across stocks, 2x ETFs, and options.",
+  title: "Research & Engineering Blog",
+  description: BLOG_INDEX_DESCRIPTION,
   alternates: { canonical: "https://gammarips.com/blog" },
   openGraph: {
     images: [OG_IMAGE],
-    title: "AI Trading Agents, MCP & Options Flow Guides | GammaRips",
-    description:
-      "Plain-English guides to trading MCP servers, Claude trading bots, options flow, and walk-forward market research across stocks, 2x ETFs, and options.",
+    title: "Research & Engineering Blog | GammaRips",
+    description: BLOG_INDEX_DESCRIPTION,
     type: "website",
     url: "https://gammarips.com/blog",
   },
@@ -36,8 +37,8 @@ export default async function BlogIndexPage() {
   const listSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "GammaRips Blog",
-    "description": "Walk-forward market microstructure research, nightly stock and options-flow analysis, and MCP setup guides for AI trading agents.",
+    "name": "GammaRips Research & Engineering Blog",
+    "description": BLOG_INDEX_DESCRIPTION,
     "url": "https://gammarips.com/blog",
     "mainEntity": {
       "@type": "ItemList",
@@ -58,11 +59,11 @@ export default async function BlogIndexPage() {
 
       <header className="mb-10">
         <h1 className="text-3xl sm:text-4xl font-bold font-headline tracking-tight mb-3">
-          AI Trading Agent, MCP &amp; Options Flow Guides
+          GammaRips Research &amp; Engineering Blog
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
-          Practical guides for building AI trading bots with Claude, ChatGPT, and MCP, reading
-          options flow across stocks and 2x ETFs, and auditing real market liquidity data.
+          Research notes, engineering walkthroughs, and setup guides for AI trading bots, MCP
+          workflows, options flow, and market microstructure across stocks, 2x ETFs, and options.
         </p>
       </header>
 
@@ -92,24 +93,73 @@ export default async function BlogIndexPage() {
             </p>
           </Link>
           <Link
-            href="/blog/catalyst-lab-combo-a-options-microstructure-audit"
+            href="/blog/options-flow-scanner-free-vs-paid"
             className="block rounded-lg border border-muted bg-card/30 p-5 hover:bg-muted/40 transition-colors"
           >
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Walk-Forward Audit · N = 5,575</p>
-            <h3 className="text-lg font-bold font-headline text-foreground">Auditing 5,575 Overnight Setups: Why Liquidity &amp; Vol Value Win</h3>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Scanner Buyer&apos;s Guide</p>
+            <h3 className="text-lg font-bold font-headline text-foreground">Free vs. Paid Options Flow Scanners (2026)</h3>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              Why we killed black-box ML pick scores and built our filter around real order-book depth, pricing floors, and realized-vs-implied volatility.
+              Compare what free tools show, where delayed quotes and thin books hurt fills, and what AI trading agents actually need.
             </p>
           </Link>
           <Link
-            href="/blog/how-to-read-options-volume-vs-open-interest"
+            href="/blog/alpaca-mcp-vs-gammarips-mcp-trading-stack"
             className="block rounded-lg border border-muted bg-card/30 p-5 hover:bg-muted/40 transition-colors"
           >
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Plain-English Guide</p>
-            <h3 className="text-lg font-bold font-headline text-foreground">Options Volume vs. Open Interest: Spotting Fresh Money</h3>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Dual-MCP Architecture</p>
+            <h3 className="text-lg font-bold font-headline text-foreground">Alpaca MCP + GammaRips MCP Trading Stack</h3>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              How to read volume-to-open-interest ratios, tell new institutional positioning from closing trades, and avoid wide spreads.
+              Combine Alpaca MCP for paper and live order execution with GammaRips MCP for nightly stocks, 2x ETFs, and options setups.
             </p>
+          </Link>
+          <Link
+            href="/blog/claude-code-trading-bot-safety-gates"
+            className="block rounded-lg border border-muted bg-card/30 p-5 hover:bg-muted/40 transition-colors"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Production Risk Controls</p>
+            <h3 className="text-lg font-bold font-headline text-foreground">Claude Code Trading Bot Safety Gates</h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Five production guardrails for AI trading bots: limit-only orders, fill-based stops, duplicate guards, regime halts, and paper pre-checks.
+            </p>
+          </Link>
+          <Link
+            href="/blog/custom-ai-trading-bot-cost-diy-vs-build"
+            className="block rounded-lg border border-muted bg-card/30 p-5 hover:bg-muted/40 transition-colors"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Build vs. DIY Cost</p>
+            <h3 className="text-lg font-bold font-headline text-foreground">Custom AI Trading Bot Cost: DIY vs. Fixed-Scope Build</h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Compare DIY coding against hiring a developer—including our {BUILD_STANDARD_PRICE} flat, {BUILD_TURNAROUND_DAYS}-day paper-first custom agent build.
+            </p>
+          </Link>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+            More Essential Guides:
+          </span>
+          <Link
+            href="/blog/how-to-read-options-volume-vs-open-interest"
+            className="rounded-full border border-muted bg-card/40 px-3 py-1 text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
+          >
+            Volume vs. Open Interest
+          </Link>
+          <Link
+            href="/blog/connect-claude-to-live-options-data-mcp"
+            className="rounded-full border border-muted bg-card/40 px-3 py-1 text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
+          >
+            Connect Claude via MCP
+          </Link>
+          <Link
+            href="/blog/connect-chatgpt-cursor-to-live-market-data-mcp"
+            className="rounded-full border border-muted bg-card/40 px-3 py-1 text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
+          >
+            Connect ChatGPT &amp; Cursor
+          </Link>
+          <Link
+            href="/blog/catalyst-lab-combo-a-options-microstructure-audit"
+            className="rounded-full border border-muted bg-card/40 px-3 py-1 text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
+          >
+            Microstructure Audit (N = 5,575)
           </Link>
         </div>
       </section>

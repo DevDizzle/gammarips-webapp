@@ -60,6 +60,11 @@ const BLOG_SEO_OVERRIDES: Record<
     description:
       "Build an AI trading bot with Claude Desktop or Claude Code over MCP across stocks, 2x ETFs, and options — with live liquidity checks, risk sizing, and stops.",
   },
+  "connect-claude-to-live-options-data-mcp": {
+    title: "Connect Claude to Live Options Data via MCP",
+    description:
+      "Connect Claude Code, Claude Desktop, Cursor, or ChatGPT to live stocks, 2x ETFs, and options data via Streamable HTTP (/mcp free tier) or OAuth 2.1 (/pro).",
+  },
   "how-to-read-options-volume-vs-open-interest": {
     title: "Options Volume vs. Open Interest (2026 Guide)",
     description:

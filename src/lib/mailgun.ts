@@ -26,11 +26,13 @@ export interface EmailOptions {
   replyTo?: string;
 }
 
+const OWNER_EMAIL = 'Evan Parra <evan@gammarips.com>';
+
 export async function sendEmail(options: EmailOptions) {
   // Trimmed: the Secret Manager value ends in a newline (wrong Basic auth).
   const API_KEY = process.env.MAILGUN_SENDING_KEY?.trim();
-  const DOMAIN = process.env.MAILGUN_DOMAIN || 'mg.gammarips.com';
-  const DEFAULT_FROM = 'Evan Parra <evan@gammarips.com>';
+  const DOMAIN = process.env.MAILGUN_DOMAIN?.trim() || 'mg.gammarips.com';
+  const DEFAULT_FROM = OWNER_EMAIL;
 
   const FROM = options.from || DEFAULT_FROM;
   const TO =
@@ -1077,7 +1079,7 @@ export async function sendBuildIntakeEmails(payload: BuildIntakeEmailPayload) {
   ].join('\n');
 
   await sendEmail({
-    to: 'Evan Parra <evan@gammarips.com>',
+    to: OWNER_EMAIL,
     replyTo: payload.email,
     subject: `[Agent Build] ${modeLabel} — ${payload.name} (${payload.assetClasses.join('/')})`,
     text: ownerText,
@@ -1120,7 +1122,7 @@ export async function sendBuildPaidKickoffEmails({
   amountDisplay: string;
 }) {
   await sendEmail({
-    to: 'Evan Parra <evan@gammarips.com>',
+    to: OWNER_EMAIL,
     replyTo: email,
     subject: `[PAID ${amountDisplay}] Custom Agent Build — ${name} (${requestId})`,
     text: `PAID custom agent build order!\n\nRequest ID: ${requestId}\nClient: ${name} <${email}>\nAmount Paid: ${amountDisplay}\n\nCheck Firestore collection agent_build_requests/${requestId} for the full written spec.`,
@@ -1149,6 +1151,94 @@ Work-for-hire software engineering only; delivered in Paper Mode by default. Not
     to: `${name} <${email}>`,
     subject: `Build slot confirmed (${amountDisplay}) — reply with your GitHub username`,
     text: kickoffText,
+  });
+}
+
+export async function sendContactNotificationEmail({
+  trackingId,
+  replyToEmail,
+  message,
+  user,
+}: {
+  trackingId: string;
+  replyToEmail: string;
+  message: string;
+  user: { uid: string; email: string | null } | null;
+}) {
+  const lines = [
+    'New Contact Form Submission (gammarips.com/about)',
+    `Ref: ${trackingId}`,
+    `From: ${replyToEmail}`,
+    user
+      ? `Signed-in User: ${user.email || '(no email)'} (uid: ${user.uid})`
+      : 'Signed-in User: guest',
+    '',
+    'Message:',
+    message,
+  ];
+
+  return sendEmail({
+    to: OWNER_EMAIL,
+    replyTo: replyToEmail,
+    subject: `[Contact] New message from ${replyToEmail} (${trackingId})`,
+    text: lines.join('\n'),
+  });
+}
+
+export async function sendCancellationFeedbackNotificationEmail({
+  uid,
+  email,
+  displayName,
+  feedback,
+}: {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  feedback: string;
+}) {
+  const who = email || uid;
+  const lines = [
+    'Cancellation Feedback Submitted',
+    `User: ${displayName ? `${displayName} <${who}>` : who}`,
+    `UID: ${uid}`,
+    '',
+    'Feedback:',
+    feedback || '(no reason entered)',
+  ];
+
+  return sendEmail({
+    to: OWNER_EMAIL,
+    ...(email ? { replyTo: email } : {}),
+    subject: `[Cancellation Feedback] ${who}`,
+    text: lines.join('\n'),
+  });
+}
+
+export async function sendNewsletterSignupNotificationEmail({
+  email,
+  attribution,
+}: {
+  email: string;
+  attribution?: Record<string, string>;
+}) {
+  const attrEntries = attribution
+    ? Object.entries(attribution).filter(
+        ([, v]) => typeof v === 'string' && v.trim().length > 0
+      )
+    : [];
+  const lines = [
+    'New Newsletter Subscriber (gammarips.com)',
+    `Email: ${email}`,
+    ...(attrEntries.length > 0
+      ? ['', 'Attribution:', ...attrEntries.map(([k, v]) => `- ${k}: ${v}`)]
+      : []),
+  ];
+
+  return sendEmail({
+    to: OWNER_EMAIL,
+    replyTo: email,
+    subject: `[Newsletter Signup] ${email}`,
+    text: lines.join('\n'),
   });
 }
 

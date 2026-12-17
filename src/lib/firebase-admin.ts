@@ -82,7 +82,7 @@ function getStorage() {
 export async function addEmailSubscriber(
   email: string,
   attribution?: Record<string, string>
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; alreadySubscribed?: boolean; error?: string }> {
   try {
     const subscribersRef = getDb().collection('email_subscribers');
     const cleanAttribution =
@@ -97,7 +97,7 @@ export async function addEmailSubscriber(
     // Check for duplicate
     const existing = await subscribersRef.where('email', '==', email.toLowerCase()).limit(1).get();
     if (!existing.empty) {
-      return { success: true }; // Don't reveal if already subscribed
+      return { success: true, alreadySubscribed: true }; // Don't reveal if already subscribed
     }
 
     await subscribersRef.add({
@@ -112,7 +112,7 @@ export async function addEmailSubscriber(
       drip3Sent: false,
     });
 
-    return { success: true };
+    return { success: true, alreadySubscribed: false };
   } catch (error) {
     console.error('Error subscribing email:', error);
     return { success: false, error: 'Failed to subscribe. Please try again.' };

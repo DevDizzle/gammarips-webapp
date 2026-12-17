@@ -15,23 +15,50 @@ import { createStripeCheckoutSession, createStripePortalSession } from '@/lib/st
 import { headers } from 'next/headers';
 import { getAuth as getClientAuth, sendPasswordResetEmail } from 'firebase/auth';
 import { app } from '@/lib/firebase';
-import { sendFeedbackAcknowledgmentEmail } from '@/lib/mailgun';
+import {
+  sendFeedbackAcknowledgmentEmail,
+  sendContactNotificationEmail,
+  sendCancellationFeedbackNotificationEmail,
+} from '@/lib/mailgun';
 import { createMachineClient } from '@/lib/oauth/clients';
 import { TRIAL_DAYS } from '@/lib/constants';
 import { listMachineClientsForUser, revokeClient } from '@/lib/oauth/store';
 
 export async function handleFeedback(uid: string | null, message: string, replyToEmail: string): Promise<{success: boolean}> {
+  const cleanMessage = message.trim();
+  const cleanEmail = replyToEmail.trim();
   let userData: { uid: string, email: string | null } | null = null;
   if (uid) {
     const user = await getOrCreateUserAdmin(uid);
     userData = { uid: user.uid, email: user.email ?? null };
   }
-  const { trackingId } = await saveFeedbackAdmin(message, replyToEmail, userData);
-  
-  await sendFeedbackAcknowledgmentEmail({
-    to: replyToEmail,
-    trackingId,
-  });
+  const { trackingId } = await saveFeedbackAdmin(cleanMessage, cleanEmail, userData);
+
+  const [ownerResult] = await Promise.all([
+    sendContactNotificationEmail({
+      trackingId,
+      replyToEmail: cleanEmail,
+      message: cleanMessage,
+      user: userData,
+    }).catch((err) => {
+      console.error('handleFeedback: failed to forward contact message to owner', err);
+      return { ok: false };
+    }),
+    sendFeedbackAcknowledgmentEmail({
+      to: cleanEmail,
+      trackingId,
+    }).catch((err) => {
+      console.error('handleFeedback: failed to send acknowledgment email', err);
+      return { ok: false };
+    }),
+  ]);
+
+  if (!ownerResult.ok) {
+    console.error('handleFeedback: owner notification email returned not-ok', {
+      trackingId,
+      ownerResult,
+    });
+  }
 
   return { success: true };
 }
@@ -174,6 +201,14 @@ export async function handleCancellationIntent(uid: string, feedback: string): P
     }
 
     await saveCancellationFeedbackAdmin(uid, feedback);
+    await sendCancellationFeedbackNotificationEmail({
+        uid,
+        email: user.email ?? null,
+        displayName: user.displayName ?? null,
+        feedback,
+    }).catch((err) => {
+        console.error('handleCancellationIntent: failed to forward cancellation feedback to owner', err);
+    });
 
     const headersList = await headers();
     const origin = headersList.get('origin')!;

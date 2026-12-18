@@ -1065,7 +1065,7 @@ export function XTraderDashboard({ summary, sessions }: XTraderDashboardProps) {
             </div>
           )}
 
-        {/* Paper Trading & Compliance Disclaimer */}
+        {/* Trading & Compliance Disclaimer */}
         <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-muted-foreground">
           <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
@@ -1073,7 +1073,7 @@ export function XTraderDashboard({ summary, sessions }: XTraderDashboardProps) {
               {selectedCohort === 'live' ? 'Real-Money Agent Log' : 'Paper-Trading Disclosure'}:
             </strong>{' '}
             {selectedCohort === 'live'
-              ? 'These logs show real-money executions from the operator reference agent built on GammaRips MCP.'
+              ? 'These logs show real-money executions from the operator reference agent built on GammaRips MCP (2 slots, 50% equity each, -8% stop, 2-session hold), started Dec 18, 2026 at $3,030.89 following the archived Nov 30 to Dec 17 paper cohort. Leveraged and inverse ETFs reset daily and carry compounding risk.'
               : isDualBook
               ? 'All figures above reflect simulated paper-trading fills against live Massive equity/ETF & OPRA NBBO quotes across isolated $2,500 paper books.'
               : 'All figures above reflect simulated paper-trading fills against live Massive equity & ETF quotes on a $2,500 paper baseline (2 slots, -8% stop, 2-session hold). Leveraged and inverse ETFs reset daily and carry compounding risk.'}{' '}

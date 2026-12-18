@@ -795,7 +795,10 @@ export function XTraderDashboard({ summary, sessions }: XTraderDashboardProps) {
   const router = useRouter();
   const [isRefreshing, startRefresh] = useTransition();
 
-  const hasLive = (summary?.cohorts?.live?.sessions_count ?? 0) > 0;
+  const hasLive =
+    (summary?.cohorts?.live?.sessions_count ?? 0) > 0 ||
+    summary?.active_mode === 'LIVE' ||
+    sessions.some((s) => s.mode === 'LIVE');
   const defaultCohort: 'paper' | 'live' =
     summary?.active_mode === 'LIVE' && hasLive ? 'live' : 'paper';
   const [selectedCohort, setSelectedCohort] = useState<'paper' | 'live'>(defaultCohort);

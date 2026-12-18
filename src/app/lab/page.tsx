@@ -103,7 +103,7 @@ const findings: {
     hypothesis:
       'Executing morning catalyst setups via mapped 2x long/inverse single-stock ETFs (with 1x stock fallback) avoids option bid-ask friction, theta decay, and single-direction bottlenecks.',
     method:
-      'Every market morning at 10:05 ET, our live autonomous agent (X-Trader) reads the GammaRips nightly pool, scores 24-hour X catalysts, and trades a $2,500 paper account across 2 concurrent slots (-8% stop, 2-session hold).',
+      'Every market morning at 10:05 ET, our live autonomous agent (X-Trader) reads the GammaRips nightly pool, scores 24-hour X catalysts, and trades real operator capital (seeded at $3,030.89 on Dec 18, 2026 after the archived $2,500 paper cohort) across 2 concurrent slots (-8% stop, 2-session hold).',
     result:
       'Live daily logs, reasoning traces, and realized P&L publish continuously on the X-Trader log page.',
     changed:

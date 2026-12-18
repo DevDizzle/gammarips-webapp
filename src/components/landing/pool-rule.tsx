@@ -122,7 +122,7 @@ export function PoolRule() {
               href="/xtrader"
               className="text-xs text-center text-muted-foreground hover:text-primary"
             >
-              Inspect our live paper benchmark agent first &rarr;
+              Inspect our live real-capital agent first &rarr;
             </Link>
           </div>
         </div>

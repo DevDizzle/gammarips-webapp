@@ -19,13 +19,13 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Live AI Trading Agent Log: 2x & Inverse ETFs',
   description:
-    'Watch our autonomous AI trading agent trade nightly market signals using 2x and inverse single-stock ETFs. Full daily logs, reasoning, and paper P&L.',
+    'Watch our autonomous AI trading agent trade nightly market signals with real capital in 2x and inverse single-stock ETFs. Daily logs, reasoning, and P&L.',
   alternates: { canonical: 'https://gammarips.com/xtrader' },
   openGraph: {
     images: [OG_IMAGE],
     title: 'Live AI Trading Agent Log: 2x & Inverse ETFs | GammaRips',
     description:
-      'Watch our autonomous AI trading agent trade nightly market signals using 2x and inverse single-stock ETFs. Full daily logs, reasoning, and paper P&L.',
+      'Watch our autonomous AI trading agent trade nightly market signals with real capital in 2x and inverse single-stock ETFs. Daily logs, reasoning, and P&L.',
     url: 'https://gammarips.com/xtrader',
   },
 };
@@ -41,7 +41,7 @@ export default async function XTraderPage() {
     '@type': 'CollectionPage',
     name: 'Live AI Trading Agent Log: 2x & Inverse ETFs',
     description:
-      'Daily decision logs and live paper-trading benchmark executing 2x long and inverse single-stock ETFs (with 1x stock fallback) off the GammaRips nightly pool.',
+      'Daily decision logs from our real-capital AI trading agent executing 2x long and inverse single-stock ETFs (with 1x stock fallback) off the GammaRips nightly pool, alongside its archived paper cohort.',
     url: 'https://gammarips.com/xtrader',
     publisher: {
       '@type': 'Organization',
@@ -67,21 +67,22 @@ export default async function XTraderPage() {
 
         <section className="space-y-4">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-            Public Paper-Trading Log · Updated Every Market Morning
+            Real-Capital Agent Log · Updated Every Market Morning
           </p>
           <h1 className="text-3xl md:text-4xl font-bold font-headline tracking-tight">
             Live AI Trading Agent Log: 2x &amp; Inverse ETFs
           </h1>
           <p className="text-muted-foreground text-base md:text-lg max-w-3xl leading-relaxed">
             Can an AI agent capture nightly options-flow setups without paying option time decay or
-            wide spreads? Every market morning at 10:05 ET, our live paper agent reads the{' '}
+            wide spreads? Every market morning at 10:05 ET, our live autonomous agent reads the{' '}
             <Link href="/signals" className="text-primary hover:underline">
               GammaRips daily pool
             </Link>
             , scores 24-hour news &amp; X catalysts, and executes mapped{' '}
             <strong className="text-foreground">2x long &amp; inverse single-stock ETFs</strong>{' '}
-            (with a <strong className="text-foreground">1x stock fallback</strong>) on a $2,500
-            paper account with 2 concurrent slots, a -8% stop, and a 2-session hold.
+            (with a <strong className="text-foreground">1x stock fallback</strong>) with real
+            operator capital (seeded at $3,030.89 on Dec 18, 2026, following the archived Nov 30 to
+            Dec 17 $2,500 paper cohort) across 2 concurrent slots, a -8% stop, and a 2-session hold.
           </p>
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-card/50 px-4 py-3 text-xs sm:text-sm">
             <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
@@ -90,7 +91,7 @@ export default async function XTraderPage() {
                 <strong className="text-foreground">MFE / MAE</strong>
                 <GlossaryTip
                   term="MFE / MAE"
-                  explanation="Maximum Favorable Excursion (highest unrealized gain) and Maximum Adverse Excursion (deepest unrealized pullback) while a paper trade is open."
+                  explanation="Maximum Favorable Excursion (highest unrealized gain) and Maximum Adverse Excursion (deepest unrealized pullback) while a trade is open."
                 />
               </span>
               <span>

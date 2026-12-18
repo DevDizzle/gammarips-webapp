@@ -33,7 +33,7 @@ const disclosures = [
     title: 'GammaRips does not trade for you.',
     body: [
       'GammaRips is a market-data and software-engineering vendor. We never place orders for you, never hold custody of your capital, and never store your brokerage credentials on GammaRips servers.',
-      'Our nightly pool, 3-day historical move tracking, walk-forward Lab audits, and the live X-Trader benchmark all run on a historical or paper-trading basis for transparency and education.',
+      "Our nightly pool, 3-day historical move tracking, and walk-forward Lab audits run on a historical or paper-trading basis for transparency and education. The public X-Trader log (/xtrader) publishes real-money executions from the operator's own separate reference account (alongside its archived paper cohort) for observability only.",
       'Any trade you place in your own brokerage account — whether in US stocks, 2x/inverse ETFs, or options — is strictly your decision, your capital, and your risk.',
     ],
   },
